@@ -697,14 +697,14 @@ namespace QuantConnect.Tests.Common
 
         /// This test aims to compare the maximum greek calculation error between models (2dp)
         /// as well as a benchmark of each model to monitor future changes
-        [TestCase(OptionStyle.American, "AdditiveEquiprobabilities", 0.13d, 1.00d, 0.01d, 0.24d, 5.92d)]
+        [TestCase(OptionStyle.American, "AdditiveEquiprobabilities", 0.04d, 0.03d, 0.01d, 0.05d, 9.67d)]
         [TestCase(OptionStyle.American, "BaroneAdesiWhaley", 0.13d, 0.39d, 0.01d, 0.24d, 526d)]
-        [TestCase(OptionStyle.American, "BinomialCoxRossRubinstein", 0.13d, 0.01d, 0.01d, 0.24d, 5.93d)]
-        [TestCase(OptionStyle.American, "BinomialJarrowRudd", 0.13d, 1.05d, 0.01d, 0.24d, 5.93d)]
-        [TestCase(OptionStyle.American, "BinomialJoshi", 0.13d, 1.00d, 0.01d, 0.24d, 6.49d)]
-        [TestCase(OptionStyle.American, "BinomialLeisenReimer", 0.13d, 1.00d, 0.01d, 0.24d, 6.49d)]
-        [TestCase(OptionStyle.American, "BinomialTian", 0.13d, 0.01d, 0.01d, 0.24d, 5.93d)]
-        [TestCase(OptionStyle.American, "BinomialTrigeorgis", 0.13d, 1.05d, 0.01d, 0.24d, 5.93d)]
+        [TestCase(OptionStyle.American, "BinomialCoxRossRubinstein", 0.04d, 0.03d, 0.01d, 0.05d, 9.67d)]
+        [TestCase(OptionStyle.American, "BinomialJarrowRudd", 0.04d, 0.03d, 0.01d, 0.05d, 9.67d)]
+        [TestCase(OptionStyle.American, "BinomialJoshi", 0.04d, 0.03d, 0.01d, 0.05d, 10.19d)]
+        [TestCase(OptionStyle.American, "BinomialLeisenReimer", 0.04d, 0.03d, 0.01d, 0.05d, 10.19d)]
+        [TestCase(OptionStyle.American, "BinomialTian", 0.04d, 0.03d, 0.01d, 0.05d, 9.72d)]
+        [TestCase(OptionStyle.American, "BinomialTrigeorgis", 0.04d, 0.03d, 0.01d, 0.05d, 9.67d)]
         [TestCase(OptionStyle.American, "BjerksundStensland", 0.13d, 0.39d, 0.01d, 0.24d, 526d)]
         [TestCase(OptionStyle.American, "CrankNicolsonFD", 0.13d, 1.00d, 0.01d, 0.24d, 526d)]
         [TestCase(OptionStyle.European, "AdditiveEquiprobabilities", 0.14d, 1.00d, 0.01d, 0.37d, 0.71d)]
@@ -729,14 +729,14 @@ namespace QuantConnect.Tests.Common
 
         /// This test aims to compare the maximum greek calculation error between models (2dp)
         /// as well as a benchmark of each model to monitor future changes
-        [TestCase(OptionStyle.American, "AdditiveEquiprobabilities", 0.11d, 1.00d, 0.02d, 0.37d, 4.66d)]
+        [TestCase(OptionStyle.American, "AdditiveEquiprobabilities", 0.04d, 0.06d, 0.02d, 0.15d, 6.57d)]
         [TestCase(OptionStyle.American, "BaroneAdesiWhaley", 0.11d, 0.31d, 0.02d, 0.37d, 90d)]
-        [TestCase(OptionStyle.American, "BinomialCoxRossRubinstein", 0.11d, 0.02d, 0.02d, 0.37d, 4.70d)]
-        [TestCase(OptionStyle.American, "BinomialJarrowRudd", 0.11d, 1.05d, 0.02d, 0.37d, 4.68d)]
-        [TestCase(OptionStyle.American, "BinomialJoshi", 0.11d, 1.00d, 0.01d, 0.37d, 4.89d)]
-        [TestCase(OptionStyle.American, "BinomialLeisenReimer", 0.11d, 1.00d, 0.01d, 0.37d, 4.89d)]
-        [TestCase(OptionStyle.American, "BinomialTian", 0.11d, 0.02d, 0.05d, 0.37d, 4.71d)]
-        [TestCase(OptionStyle.American, "BinomialTrigeorgis", 0.11d, 1.05d, 0.02d, 0.37d, 4.65d)]
+        [TestCase(OptionStyle.American, "BinomialCoxRossRubinstein", 0.04d, 0.06d, 0.02d, 0.15d, 6.57d)]
+        [TestCase(OptionStyle.American, "BinomialJarrowRudd", 0.04d, 0.06d, 0.02d, 0.15d, 6.58d)]
+        [TestCase(OptionStyle.American, "BinomialJoshi", 0.04d, 0.06d, 0.01d, 0.15d, 6.78d)]
+        [TestCase(OptionStyle.American, "BinomialLeisenReimer", 0.04d, 0.06d, 0.01d, 0.15d, 6.78d)]
+        [TestCase(OptionStyle.American, "BinomialTian", 0.04d, 0.06d, 0.02d, 0.15d, 6.58d)]
+        [TestCase(OptionStyle.American, "BinomialTrigeorgis", 0.04d, 0.06d, 0.02d, 0.15d, 6.57d)]
         [TestCase(OptionStyle.American, "BjerksundStensland", 0.11d, 0.31d, 0.02d, 0.37d, 90d)]
         [TestCase(OptionStyle.American, "CrankNicolsonFD", 0.11d, 1.00d, 0.01d, 0.37d, 90d)]
         [TestCase(OptionStyle.European, "AdditiveEquiprobabilities", 0.11d, 0.90d, 0.01d, 2.47d, 0.21d)]
@@ -952,6 +952,57 @@ namespace QuantConnect.Tests.Common
 
             // Expect minor error due to interest rate and dividend yield used in IB
             Assert.AreEqual(impliedVolEstimate, ibImpliedVol, 0.001);
+        }
+
+        [TestCase(OptionRight.Call, 1)]
+        [TestCase(OptionRight.Call, 0.5)]
+        [TestCase(OptionRight.Call, 0.25)]
+        [TestCase(OptionRight.Call, 0.08)]
+        [TestCase(OptionRight.Put, 1)]
+        [TestCase(OptionRight.Put, 0.5)]
+        [TestCase(OptionRight.Put, 0.25)]
+        [TestCase(OptionRight.Put, 0.08)]
+        public void ImpliedVolatilityEstimatorIsAnnualized(OptionRight optionRight, double maturity)
+        {
+            const double forwardPrice = 100d;
+            const double impliedVol = 0.2d;
+            var payoff = new PlainVanillaPayoff(optionRight == OptionRight.Call ? QLNet.Option.Type.Call : QLNet.Option.Type.Put, 100d);
+            var price = new BlackCalculator(payoff, forwardPrice, impliedVol * Math.Sqrt(maturity), 1d).value();
+
+            var initialGuess = Math.Sqrt(2 * Math.PI / maturity) * price / forwardPrice;
+            var priceModel = new TestOptionPriceModel();
+            var impliedVolEstimate = priceModel.TestImpliedVolEstimator(price, initialGuess, maturity, 1d, forwardPrice, payoff, out _);
+
+            Assert.AreEqual(impliedVol, impliedVolEstimate, 0.001);
+        }
+
+        [TestCase(OptionRight.Call, 210)]
+        [TestCase(OptionRight.Put, 190)]
+        public void GreekApproximationMatchesBlackScholes(OptionRight optionRight, decimal strike)
+        {
+            const decimal underlyingPrice = 200m;
+            const decimal underlyingVol = 0.15m;
+            var tz = TimeZones.NewYork;
+            // One month to expiry
+            var evaluationDate = new DateTime(2016, 1, 19);
+            var spy = Symbols.SPY;
+            var optionSymbol = GetOptionSymbol(spy, OptionStyle.European, optionRight, strike);
+
+            var equity = GetEquity(spy, underlyingPrice, underlyingVol, tz);
+            var contract = GetOptionContract(optionSymbol, spy, evaluationDate);
+            var option = GetOption(optionSymbol, equity, tz);
+            option.SetMarketPrice(new Tick { Value = 1.5m });
+
+            var parameters = new OptionPriceModelParameters(option, null, contract);
+            var expected = OptionPriceModels.QuantLib.BlackScholes().Evaluate(parameters).Greeks;
+            // The integral engine only calculates the price, so the greeks are approximated
+            var greeks = OptionPriceModels.QuantLib.Integral().Evaluate(parameters).Greeks;
+
+            Assert.AreEqual((double)expected.Delta, (double)greeks.Delta, Math.Abs((double)expected.Delta) * 0.01);
+            Assert.AreEqual((double)expected.Gamma, (double)greeks.Gamma, Math.Abs((double)expected.Gamma) * 0.01);
+            Assert.AreEqual((double)expected.Vega, (double)greeks.Vega, Math.Abs((double)expected.Vega) * 0.01);
+            Assert.AreEqual((double)expected.Theta, (double)greeks.Theta, Math.Abs((double)expected.Theta) * 0.01);
+            Assert.AreEqual((double)expected.Rho, (double)greeks.Rho, Math.Abs((double)expected.Rho) * 0.01);
         }
 
         [Test]

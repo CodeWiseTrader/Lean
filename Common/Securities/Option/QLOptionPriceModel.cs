@@ -261,7 +261,7 @@ namespace QuantConnect.Securities.Option
                             // Some models do not evaluate all greeks under some circumstances (e.g. low dividend yield)
                             // We override this restriction to calculate the Greeks directly with the BlackCalculator
                             var vol = underlyingVol.link.blackVol(maturityDate, (double)contract.Strike);
-                            blackCalculator = CreateBlackCalculator(forwardPrice, riskFreeDiscount, vol, payoff);
+                            blackCalculator = CreateBlackCalculator(forwardPrice, riskFreeDiscount, vol, maturity, payoff);
                         }
 
                         isApproximation = true;
@@ -372,14 +372,14 @@ namespace QuantConnect.Securities.Option
             var impliedVolEstimate = initialGuess;
 
             // Set up option calculator
-            black = CreateBlackCalculator(forwardPrice, riskFreeDiscount, initialGuess, payoff);
+            black = CreateBlackCalculator(forwardPrice, riskFreeDiscount, initialGuess, timeTillExpiry, payoff);
 
             while (error > tolerance && iterRemain > 0)
             {
                 var oldImpliedVol = impliedVolEstimate;
 
                 // Set up calculator by previous IV estimate to get new theoretical price, vega and IV
-                black = CreateBlackCalculator(forwardPrice, riskFreeDiscount, oldImpliedVol, payoff);
+                black = CreateBlackCalculator(forwardPrice, riskFreeDiscount, oldImpliedVol, timeTillExpiry, payoff);
                 impliedVolEstimate -= (black.value() - price) / black.vega(timeTillExpiry);
 
                 if (impliedVolEstimate < lowerBound)
@@ -412,9 +412,10 @@ namespace QuantConnect.Securities.Option
         /// Some models do not evaluate all greeks under some circumstances (e.g. low dividend yield)
         /// We override this restriction to calculate the Greeks directly with the BlackCalculator
         /// </summary>
-        private BlackCalculator CreateBlackCalculator(double forwardPrice, double riskFreeDiscount, double stdDev, PlainVanillaPayoff payoff)
+        private BlackCalculator CreateBlackCalculator(double forwardPrice, double riskFreeDiscount, double volatility, double timeTillExpiry, PlainVanillaPayoff payoff)
         {
-            return new BlackCalculator(payoff, forwardPrice, stdDev, riskFreeDiscount);
+            // BlackCalculator takes the standard deviation over the life of the option, not the annualized volatility
+            return new BlackCalculator(payoff, forwardPrice, volatility * Math.Sqrt(timeTillExpiry), riskFreeDiscount);
         }
 
         private static DateTime AddDays(DateTime date, int days, SecurityExchangeHours marketHours)
